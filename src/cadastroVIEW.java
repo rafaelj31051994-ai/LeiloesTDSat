@@ -165,7 +165,6 @@ public class cadastroVIEW extends javax.swing.JFrame {
         ProdutosDAO produtodao = new ProdutosDAO();
 
         if (produtodao.cadastrarProduto(produto)) {
-
             javax.swing.JOptionPane.showMessageDialog(
                 this,
                 "Produto cadastrado com sucesso!",
@@ -193,6 +192,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
             javax.swing.JOptionPane.WARNING_MESSAGE
         );
     }
+
 
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
