@@ -201,25 +201,31 @@ public class listagemVIEW extends javax.swing.JFrame {
     private javax.swing.JTable listaProdutos;
     // End of variables declaration//GEN-END:variables
 
-    private void listarProdutos(){
-        try {
-            ProdutosDAO produtosdao = new ProdutosDAO();
-            
-            DefaultTableModel model = (DefaultTableModel) listaProdutos.getModel();
-            model.setNumRows(0);
-            
-            ArrayList<ProdutosDTO> listagem = produtosdao.listarProdutos();
-            
-            for(int i = 0; i < listagem.size(); i++){
-                model.addRow(new Object[]{
-                    listagem.get(i).getId(),
-                    listagem.get(i).getNome(),
-                    listagem.get(i).getValor(),
-                    listagem.get(i).getStatus()
-                });
-            }
-        } catch (Exception e) {
-        }
-    
+    private void listarProdutos() {
+    ProdutosDAO produtosdao = new ProdutosDAO();
+
+    DefaultTableModel model =
+        (DefaultTableModel) listaProdutos.getModel();
+
+    model.setRowCount(0);
+
+    ArrayList<ProdutosDTO> listagem =
+        produtosdao.listarProdutos();
+
+    for (ProdutosDTO produto : listagem) {
+        model.addRow(new Object[]{
+            produto.getId(),
+            produto.getNome(),
+            produto.getValor(),
+            produto.getStatus()
+        });
+    }
+
+    if (listagem.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Nenhum produto encontrado ou não foi possível consultar o banco de dados."
+        );
+    }
     }
 }
