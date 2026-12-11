@@ -140,16 +140,60 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+
+    String nome = cadastroNome.getText().trim();
+    String valorTexto = cadastroValor.getText().trim();
+
+    if (nome.isEmpty() || valorTexto.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Preencha todos os campos!",
+            "Atenção",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    try {
+        int valor = Integer.parseInt(valorTexto);
+
         ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
         produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
+        produto.setValor(valor);
+        produto.setStatus("A Venda");
+
         ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
+
+        if (produtodao.cadastrarProduto(produto)) {
+
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Produto cadastrado com sucesso!",
+                "Sucesso",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE
+            );
+
+            cadastroNome.setText("");
+            cadastroValor.setText("");
+
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Não foi possível cadastrar o produto.",
+                "Erro",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        }
+
+    } catch (NumberFormatException erro) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Informe um valor numérico válido!",
+            "Atenção",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+    }
+
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
