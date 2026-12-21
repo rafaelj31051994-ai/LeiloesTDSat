@@ -136,17 +136,66 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
+       
+    String id = id_produto_venda.getText().trim();
+
+    if (id.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Informe o ID do produto que deseja vender."
+        );
+        return;
+    }
+
+    int idProduto;
+
+    try {
+        idProduto = Integer.parseInt(id);
+
+        if (idProduto <= 0) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Informe um ID válido."
+            );
+            return;
+        }
+
+    } catch (NumberFormatException erro) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "O ID deve conter apenas números."
+        );
+        return;
+    }
+
+    ProdutosDAO produtosdao = new ProdutosDAO();
+
+    boolean vendido = produtosdao.venderProduto(idProduto);
+
+    if (vendido) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Produto vendido com sucesso!"
+        );
+
+        id_produto_venda.setText("");
+
         listarProdutos();
+
+    } else {
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Não foi possível vender o produto. Verifique o ID informado e a conexão com o banco de dados."
+        );
+    }
+
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+        vendasVIEW vendas = new vendasVIEW(); 
+        vendas.setVisible(true);
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
